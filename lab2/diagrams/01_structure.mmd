@@ -1,0 +1,29 @@
+graph TD
+    SYS["<b>Система «Кучность»</b><br/>Настольное приложение автоматизации проверки боя"]
+
+    SYS --> UI["<b>ui</b> — Интерфейс пользователя<br/><i>Графический интерфейс (PySide6)</i>"]
+    SYS --> PIPE["<b>pipeline</b> — Конвейер обработки<br/><i>Фасад: полный цикл и пересчёт</i>"]
+    SYS --> VIS["<b>vision</b> — Техническое зрение<br/><i>OpenCV: выделение пробоин и масштаба</i>"]
+    SYS --> CORE["<b>core</b> — Расчётное ядро<br/><i>Математика СТП, кучности и нормативов</i>"]
+    SYS --> IO["<b>io</b> — Ввод-вывод и хранение<br/><i>Сканеры, PDF-отчёты, SQLite-журнал</i>"]
+
+    UI --> UI_APP["app.py<br/><i>Точка запуска Qt-приложения</i>"]
+    UI --> UI_MAIN["main_window.py<br/><i>Главное окно, меню, папка наблюдения</i>"]
+    UI --> UI_VIEW["target_view.py<br/><i>2D-сцена мишени и ручная правка</i>"]
+    UI --> UI_DLG["dialogs.py<br/><i>Журнал, редактор профилей, справка</i>"]
+    UI --> UI_HTML["result_html.py<br/><i>HTML-представление вердикта и метрик</i>"]
+
+    PIPE --> PIPE_M["pipeline.py<br/><i>Analysis, analyze(), reevaluate()</i>"]
+
+    VIS --> VIS_DET["detection.py<br/><i>HSV-подложка, круг, поворот, k-means</i>"]
+    VIS --> VIS_REN["render.py<br/><i>Отрисовка аннотированной мишени</i>"]
+    VIS --> VIS_SYN["synth.py<br/><i>Генератор синтетических мишеней</i>"]
+
+    CORE --> CORE_MOD["models.py<br/><i>Hole, GroupStats, Check, Evaluation</i>"]
+    CORE --> CORE_PROF["profiles.py<br/><i>Profile, CorrectionRule, JSON-загрузка</i>"]
+    CORE --> CORE_STAT["stats.py<br/><i>СТП, Welzl/МОК, R50/R100, ES, Вв, Вб</i>"]
+    CORE --> CORE_EVAL["evaluate.py<br/><i>Вердикт, правило «3 из 4», поправки</i>"]
+
+    IO --> IO_SCAN["scanner.py<br/><i>Прямое сканирование (WIA / SANE)</i>"]
+    IO --> IO_HIST["history.py<br/><i>Журнал SQLite и экспорт в CSV</i>"]
+    IO --> IO_REP["report.py<br/><i>Формирование протокола PDF (ReportLab)</i>"]

@@ -1,0 +1,56 @@
+{
+  "id": "mr_passport",
+  "name": "МР-446 — паспортная кучность (10 выстр.)",
+  "weapon": "МР",
+  "mode": "passport",
+  "caliber_mm": 9.0,
+  "description": "Пистолеты серии МР на базе ПЯ, 9×19. Кучность по R50/R100 серией из 10 выстрелов на 25 м (паспорт МР-446С).",
+  "distance_m": 25,
+  "shots": 10,
+  "target": {
+    "circle_diameter_mm": 250,
+    "aim_point": "circle_bottom"
+  },
+  "control_point_mm": [
+    0,
+    0
+  ],
+  "mpi": {
+    "method": "mean",
+    "tolerance_mm": null,
+    "tolerance_mode": "radial"
+  },
+  "allow_drop_one": false,
+  "group": {
+    "max_diameter_mm": null,
+    "measure_by": "centers"
+  },
+  "passport": {
+    "r50_max_mm": 40,
+    "r100_max_mm": 100
+  },
+  "corrections": {
+    "vertical": {
+      "element": "целик",
+      "step_shift_mm": null,
+      "unit": "номер",
+      "increase_moves_mpi": "up",
+      "note": "Замена целика из ремонтного ЗИП; шаг в открытых источниках не указан"
+    },
+    "horizontal": {
+      "element": "целик",
+      "step_shift_mm": null,
+      "unit": "мм",
+      "increase_moves_mpi": "right",
+      "note": "Перемещение целика в мастерской; шаг в открытых источниках не указан"
+    }
+  },
+  "sources": [
+    "Пистолет спортивно-тренировочный МР-446С Viking. Паспорт, разд. 3: кучность на 25 м по 10 выстрелам R50 ≤ 40 мм, R100 ≤ 100 мм; точность — отклонение СТП 4 пробоин от КТ (значение в распознанном скане «7… мм») (https://djvu.online/file/A5BokN6shjoky)"
+  ],
+  "assumptions": [
+    "R50 и R100 считаются от СТП серии",
+    "R50 — радиус, вмещающий не менее половины пробоин (для 10 выстрелов — 5-е расстояние по возрастанию)",
+    "Мишень в паспорте не указана — принят чёрный круг Ø250 мм"
+  ]
+}

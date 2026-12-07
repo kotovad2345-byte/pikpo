@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+.venv/
+.venv-build/
+build/
+dist/
+build_log.txt
+*.sqlite
+~$*.docx

@@ -1,0 +1,45 @@
+{
+  "mode": "boy",
+  "caliber_mm": 9.0,
+  "distance_m": 25,
+  "shots": 4,
+  "allow_drop_one": true,
+  "passport": {
+    "r50_max_mm": null,
+    "r100_max_mm": null
+  },
+  "id": "mpl_boy",
+  "name": "МПЛ — проверка боя",
+  "weapon": "МПЛ",
+  "description": "9-мм модульный пистолет Лебедева. Методика принята по платформе ПЛК.",
+  "target": {
+    "circle_diameter_mm": 200,
+    "aim_point": "circle_bottom"
+  },
+  "control_point_mm": [0, 0],
+  "mpi": {
+    "method": "axes",
+    "tolerance_mm": 75,
+    "tolerance_mode": "radial"
+  },
+  "group": {
+    "max_diameter_mm": 150,
+    "measure_by": "centers"
+  },
+  "corrections": {
+    "vertical": {
+      "element": "мушка",
+      "step_shift_mm": 50,
+      "unit": "типоразмер (0,3 мм)",
+      "increase_moves_mpi": "down",
+      "note": "Мушки из группового ЗИП через 0,3 мм; шаг ≈ 50 мм на 25 м"
+    },
+    "horizontal": {
+      "element": "целик",
+      "step_shift_mm": null,
+      "unit": "мм",
+      "increase_moves_mpi": "right",
+      "note": "Перемещение целика приспособлением из ЗИП"
+    }
+  }
+}

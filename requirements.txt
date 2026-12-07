@@ -1,0 +1,12 @@
+# Основные зависимости
+# только основные модули Qt (без WebEngine и т. п.) — быстрее установка, меньше размер
+PySide6-Essentials>=6.5
+# headless-сборка OpenCV: без собственного Qt, чтобы не конфликтовать с PySide6
+opencv-python-headless>=4.8
+numpy>=1.24
+reportlab>=4.0
+
+# Прямое сканирование (необязательно):
+#   Windows: pywin32
+#   Linux:   python3-sane (через apt)
+# Разработка: pytest, pyinstaller

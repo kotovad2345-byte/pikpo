@@ -1,0 +1,69 @@
+erDiagram
+    PROFILE ||--o{ CORRECTION_RULE : "имеет (1..2)"
+    PROFILE ||--o{ CHECK_RECORD : "применяется в"
+    CHECK_RECORD ||--|{ HOLE : "содержит (JSON data)"
+    CHECK_RECORD ||--|{ CHECK_ITEM : "включает проверки"
+
+    PROFILE {
+        string id PK "Идентификатор профиля"
+        string name "Название модели и режима"
+        string weapon "Обозначение изделия"
+        float caliber_mm "Калибр, мм"
+        float distance_m "Дальность проверки, м"
+        int shots "Количество выстрелов"
+        float circle_diameter_mm "Диаметр чёрного круга, мм"
+        string aim_point "Точка прицеливания"
+        float control_point_x_mm "КТ X относительно ТП"
+        float control_point_y_mm "КТ Y относительно ТП"
+        string mpi_method "Способ расчёта СТП"
+        float mpi_tolerance_mm "Допуск СТП, мм"
+        float group_max_diameter_mm "Допуск габарита, мм"
+        bool allow_drop_one "Разрешение правила 3 из 4"
+    }
+
+    CORRECTION_RULE {
+        string profile_id FK "Ссылка на PROFILE.id"
+        string axis "vertical | horizontal"
+        string element "целик | мушка"
+        float step_shift_mm "Смещение СТП на 1 шаг"
+        string unit "номер | шаг | мм"
+        string increase_moves_mpi "Направление смещения СТП"
+    }
+
+    CHECK_RECORD {
+        int id PK "AUTOINCREMENT"
+        string ts "Дата и время (ISO-8601)"
+        string profile_id FK "Ссылка на PROFILE.id"
+        string profile "Название профиля"
+        string serial "Заводской № (индекс)"
+        string operator "ФИО контролёра"
+        int ok "Вердикт (1 - норма, 0 - нет)"
+        int n_holes "Число пробоин"
+        float mpi_x "СТП X, мм"
+        float mpi_y "СТП Y, мм"
+        float dev_abs "Отклонение СТП от КТ, мм"
+        float group_d "Габарит, мм"
+        float r50 "Радиус R50, мм"
+        float r100 "Радиус R100, мм"
+        string image_path "Путь к скану"
+        string report_path "Путь к протоколу PDF"
+        text data "Полный снимок Evaluation (JSON)"
+    }
+
+    HOLE {
+        int check_id FK "Ссылка на CHECK_RECORD.id"
+        int hole_index PK "Порядковый номер"
+        float x_mm "Координата X, мм"
+        float y_mm "Координата Y, мм"
+        float d_mm "Диаметр пробоины, мм"
+        string source "auto | manual"
+        bool is_dropped "Исключена по правилу 3 из 4"
+    }
+
+    CHECK_ITEM {
+        int check_id FK "Ссылка на CHECK_RECORD.id"
+        string name PK "Наименование проверки"
+        float value "Измеренное значение, мм"
+        float limit "Допуск по профилю, мм"
+        bool ok "Результат проверки"
+    }
